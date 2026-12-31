@@ -1,0 +1,40 @@
+@import 'tailwindcss';
+@import './site.css' layer(components);
+@import './admin.css' layer(components);
+
+/* Theme: taken from the company logo. Navy cloth, champagne gold, and the slate and copper of the pillar and waves. */
+@theme static {
+  --color-navy: #081c32;
+  --color-navy-2: #0b2038;
+  --color-gold: #c6a36b;
+  --color-gold-light: #e2c78d;
+  --color-gold-deep: #7a5c2b;
+  --color-slate: #46607a;
+  --color-copper: #b8794f;
+  --color-ivory: #f6f3ec;
+  --color-white: #ffffff;
+  --color-charcoal: #292d32;
+  --color-muted: #8c939d;
+  --color-muted-deep: #596069;
+  --color-danger: #a3271f;
+  --font-display: 'Cormorant Garamond Variable', 'Playfair Display', Georgia, serif;
+  --font-body: 'Manrope Variable', 'DM Sans', system-ui, sans-serif;
+  --ease-arch: cubic-bezier(0.22, 0.8, 0.26, 1);
+}
+
+@layer base {
+  html, body { overflow-x: clip; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; }
+  html.lenis { scroll-behavior: auto; }
+  body { font-family: var(--font-body); font-size: 1rem; line-height: 1.7; color: var(--color-charcoal); background: var(--color-navy); -webkit-font-smoothing: antialiased; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; opacity: 0.6; }
+  :focus-visible { outline: 2px solid var(--color-gold); outline-offset: 4px; }
+  .ivory :focus-visible, .admin :focus-visible { outline-color: var(--color-navy); }
+  main:focus { outline: none; }
+  ::selection { background: var(--color-gold); color: var(--color-navy); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
